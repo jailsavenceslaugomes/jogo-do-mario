@@ -1,0 +1,307 @@
+@font-face {
+    font-family: "Super Mario World";
+    src: url("./fontes/SuperMarioWorld.ttf") format("truetype");
+}
+
+:root {
+    --hud-bg: rgba(12, 35, 74, 0.9);
+    --hud-border: #f9d44a;
+    --panel-bg: rgba(6, 18, 44, 0.8);
+    --text-main: #ffffff;
+    --text-highlight: #ffe36d;
+    --ground: #6ec44b;
+    --ground-shadow: #2d7c1d;
+    --overlay-bg: rgba(12, 17, 38, 0.72);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Super Mario World", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.25), transparent 28%),
+        linear-gradient(180deg, #91dcff 0%, #c6f6ff 42%, #e8f8ff 100%);
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.game-shell {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 18px 18px 24px;
+}
+
+.hud {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.hud__group {
+    background: var(--hud-bg);
+    border: 4px solid var(--hud-border);
+    border-radius: 18px;
+    padding: 14px 16px 10px;
+    text-align: center;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
+
+.hud__label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-highlight);
+    margin-bottom: 8px;
+}
+
+.hud strong {
+    font-size: 1.4rem;
+}
+
+.game-board {
+    position: relative;
+    width: 100%;
+    height: min(72vh, 620px);
+    border: 6px solid #214d7a;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(8, 32, 75, 0.25);
+    background: linear-gradient(180deg, #95e4ff 0%, #c7f8ff 54%, #e8fbff 100%);
+}
+
+.sky,
+.mountains,
+.floor,
+.goal,
+.mario,
+.enemy,
+.block,
+.floating-item {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.sky {
+    inset: 0;
+    background-image: url("./imagens/cenarioCeuAlternativo.png");
+    background-size: cover;
+    opacity: 0.95;
+}
+
+.mountains {
+    left: 0;
+    right: 0;
+    bottom: 78px;
+    height: 68%;
+    background-image: url("./imagens/cenario.png");
+    background-size: cover;
+    background-position: bottom center;
+}
+
+.floor {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 86px;
+    background: linear-gradient(180deg, var(--ground) 0%, #5bb53d 55%, var(--ground-shadow) 100%);
+    border-top: 6px solid #d9ff9c;
+}
+
+.goal {
+    width: 88px;
+    height: 150px;
+    right: 48px;
+    bottom: 86px;
+    background-image: url("./imagens/marioCompletouMissao.png");
+}
+
+.mario {
+    width: 78px;
+    height: 92px;
+    left: 92px;
+    bottom: 86px;
+    z-index: 4;
+    background-image: url("./imagens/marioParadoLadoDireito.png");
+}
+
+.mario.running-right {
+    background-image: url("./imagens/marioAndandoLadoDireito.gif");
+}
+
+.mario.running-left {
+    background-image: url("./imagens/marioAndandoLadoEsquerdo.gif");
+}
+
+.mario.idle-left {
+    background-image: url("./imagens/marioParadoLadoEsquerdo.png");
+}
+
+.mario.idle-right {
+    background-image: url("./imagens/marioParadoLadoDireito.png");
+}
+
+.mario.jumping {
+    background-image: url("./imagens/marioVoando.gif");
+}
+
+.mario.dead {
+    background-image: url("./imagens/marioMorto.gif");
+}
+
+.enemy {
+    width: 84px;
+    height: 84px;
+    right: 220px;
+    bottom: 84px;
+    z-index: 3;
+    background-image: url("./imagens/inimigoLadoEsquerdo.gif");
+}
+
+.block {
+    width: 78px;
+    height: 60px;
+    left: 48%;
+    bottom: 248px;
+    z-index: 3;
+    background-image: url("./imagens/bloco.png");
+}
+
+.block.used {
+    background-image: url("./imagens/blocoVazio.png");
+}
+
+.floating-item {
+    width: 60px;
+    height: 60px;
+    z-index: 2;
+}
+
+.item-coin {
+    background-image: url("./imagens/moeda.gif");
+}
+
+.item-mushroom {
+    background-image: url("./imagens/cogumelo.png");
+}
+
+.item-life {
+    background-image: url("./imagens/vidaExtra.png");
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--overlay-bg);
+}
+
+.overlay--hidden {
+    display: none;
+}
+
+.overlay__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.16;
+}
+
+.overlay__content {
+    position: relative;
+    z-index: 1;
+    width: min(640px, 100%);
+    background: var(--panel-bg);
+    border: 4px solid var(--hud-border);
+    border-radius: 24px;
+    padding: 28px 28px 24px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+.overlay__content--compact {
+    width: min(520px, 100%);
+}
+
+.overlay h1,
+.overlay h2 {
+    color: var(--text-highlight);
+    font-size: clamp(1.2rem, 2.6vw, 2rem);
+    margin-bottom: 16px;
+}
+
+.overlay p {
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+}
+
+button {
+    min-width: 220px;
+    padding: 14px 18px 12px;
+    border: 4px solid #fff0a6;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ec4d37 0%, #bd2a18 100%);
+    color: #fff6d7;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 160ms ease, filter 160ms ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.controls {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: rgba(8, 31, 71, 0.86);
+    text-align: center;
+    color: #eaf8ff;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 820px) {
+    .game-shell {
+        padding: 12px 12px 18px;
+    }
+
+    .hud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .game-board {
+        height: 66vh;
+    }
+
+    .mario {
+        width: 64px;
+        height: 78px;
+    }
+
+    .enemy {
+        width: 72px;
+        height: 72px;
+    }
+
+    .block {
+        bottom: 220px;
+    }
+}

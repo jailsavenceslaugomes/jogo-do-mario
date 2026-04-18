@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joguinho do Mario</title>
+    <link rel="shortcut icon" href="./imagens/iconeFavorito.ico" type="image/x-icon">
+    <link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+    <main class="game-shell">
+        <section class="hud" aria-label="Informacoes do jogo">
+            <div class="hud__group">
+                <span class="hud__label">Vidas</span>
+                <strong id="lifes">3</strong>
+            </div>
+            <div class="hud__group">
+                <span class="hud__label">Moedas</span>
+                <strong id="coins">0</strong>
+            </div>
+            <div class="hud__group">
+                <span class="hud__label">Pontos</span>
+                <strong id="points">0</strong>
+            </div>
+            <div class="hud__group">
+                <span class="hud__label">Tempo</span>
+                <strong id="timer">60</strong>
+            </div>
+        </section>
+
+        <section class="game-board" id="gameBoard" aria-label="Area do jogo">
+            <div class="sky"></div>
+            <div class="mountains"></div>
+            <div class="goal" id="goal" aria-hidden="true"></div>
+
+            <div class="floating-item item-coin" id="coin" hidden aria-hidden="true"></div>
+            <div class="floating-item item-mushroom" id="mushroom" hidden aria-hidden="true"></div>
+            <div class="floating-item item-life" id="extraLife" hidden aria-hidden="true"></div>
+
+            <div class="block used" id="surpriseBlock" aria-hidden="true"></div>
+            <div class="enemy" id="enemy" aria-hidden="true"></div>
+            <div class="mario" id="mario" aria-label="Mario"></div>
+            <div class="floor" aria-hidden="true"></div>
+
+            <section class="overlay" id="startOverlay">
+                <img src="./imagens/menuDoJogo.png" alt="Menu do jogo do Mario" class="overlay__image">
+                <div class="overlay__content">
+                    <h1>Joguinho do Mario</h1>
+                    <p>Setas para andar, espaco para pular e pegue tudo pelo caminho.</p>
+                    <button id="buttonStart" type="button">Iniciar jogo</button>
+                </div>
+            </section>
+
+            <section class="overlay overlay--hidden" id="messageOverlay">
+                <div class="overlay__content overlay__content--compact">
+                    <h2 id="messageTitle">Fim de jogo</h2>
+                    <p id="messageText"></p>
+                    <button id="buttonRestart" type="button">Jogar novamente</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="controls">
+            <p>Use <strong>seta esquerda</strong>, <strong>seta direita</strong> e <strong>espaco</strong>.</p>
+        </section>
+    </main>
+
+    <script src="./javascripts/script.js"></script>
+</body>
+</html>
